@@ -39,27 +39,42 @@ class LoanAffordabilityAnalysisScreen extends StatelessWidget {
         fin.totalMonthlyIncome - fin.totalMonthlyExpenses - combinedEmi;
     final affordable = dti <= 40 && surplus > 0;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Loan Affordability Analysis')),
+    return EmeraldHeaderScaffold(
+      title: 'Loan Affordability',
+      subtitle: 'Debt-to-Income & monthly surplus analysis',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SectionCard(
-              backgroundColor: affordable
-                  ? AppColors.successContainer
-                  : AppColors.warningContainer,
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: affordable ? AppColors.primaryGradient : null,
+                color: affordable ? null : AppColors.warningContainer,
+                borderRadius: BorderRadius.circular(24),
+              ),
               child: Row(
                 children: [
-                  Icon(
-                    affordable
-                        ? Icons.check_circle_rounded
-                        : Icons.warning_amber_rounded,
-                    size: 36,
-                    color: affordable
-                        ? AppColors.onSuccessContainer
-                        : AppColors.warning,
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: affordable
+                          ? AppColors.limeAccent.withValues(alpha: 0.18)
+                          : Colors.white.withValues(alpha: 0.6),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(
+                      affordable
+                          ? Icons.check_circle_rounded
+                          : Icons.warning_amber_rounded,
+                      size: 28,
+                      color: affordable
+                          ? AppColors.limeAccent
+                          : AppColors.warning,
+                    ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -71,17 +86,20 @@ class LoanAffordabilityAnalysisScreen extends StatelessWidget {
                               ? 'Comfortably Affordable'
                               : 'Stretched Monthly Budget',
                           style: TextStyle(
-                            fontSize: 17.5,
+                            fontSize: 18,
                             fontWeight: FontWeight.w800,
-                            color: affordable
-                                ? AppColors.onSuccessContainer
-                                : AppColors.warning,
+                            color: affordable ? Colors.white : AppColors.warning,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'Combined EMI is ${AppFormatters.percent(dti)} of your monthly income.',
-                          style: const TextStyle(fontSize: 14.5),
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: affordable
+                                ? Colors.white.withValues(alpha: 0.82)
+                                : AppColors.onSurface,
+                          ),
                         ),
                       ],
                     ),

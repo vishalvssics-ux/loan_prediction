@@ -65,48 +65,56 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Edit Profile')),
+    return EmeraldHeaderScaffold(
+      title: 'Edit Profile',
+      subtitle: 'Update your account contact & KYC details',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
             children: [
-              LabeledField(
-                label: 'Full Name',
-                controller: _nameController,
-                icon: Icons.person_outline,
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Required' : null,
+              SectionCard(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    LabeledField(
+                      label: 'Full Name',
+                      controller: _nameController,
+                      icon: Icons.person_outline,
+                      validator: (v) =>
+                          (v == null || v.trim().isEmpty) ? 'Required' : null,
+                    ),
+                    const SizedBox(height: 16),
+                    LabeledField(
+                      label: 'Email Address',
+                      controller: _emailController,
+                      icon: Icons.email_outlined,
+                      keyboardType: TextInputType.emailAddress,
+                    ),
+                    const SizedBox(height: 16),
+                    LabeledField(
+                      label: 'Phone Number',
+                      controller: _phoneController,
+                      icon: Icons.phone_outlined,
+                      keyboardType: TextInputType.phone,
+                    ),
+                    const SizedBox(height: 16),
+                    LabeledField(
+                      label: 'City',
+                      controller: _cityController,
+                      icon: Icons.location_city_outlined,
+                    ),
+                    const SizedBox(height: 16),
+                    LabeledField(
+                      label: 'PAN Number',
+                      controller: _panController,
+                      icon: Icons.badge_outlined,
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 16),
-              LabeledField(
-                label: 'Email Address',
-                controller: _emailController,
-                icon: Icons.email_outlined,
-                keyboardType: TextInputType.emailAddress,
-              ),
-              const SizedBox(height: 16),
-              LabeledField(
-                label: 'Phone Number',
-                controller: _phoneController,
-                icon: Icons.phone_outlined,
-                keyboardType: TextInputType.phone,
-              ),
-              const SizedBox(height: 16),
-              LabeledField(
-                label: 'City',
-                controller: _cityController,
-                icon: Icons.location_city_outlined,
-              ),
-              const SizedBox(height: 16),
-              LabeledField(
-                label: 'PAN Number',
-                controller: _panController,
-                icon: Icons.badge_outlined,
-              ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 22),
               ElevatedButton(
                 onPressed: _save,
                 child: const Text('Save Changes'),

@@ -27,21 +27,20 @@ class PredictionHistoryDetailsScreen extends StatelessWidget {
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Assessment ${item.id}'),
-        actions: [
-          IconButton(
-            tooltip: 'Delete Record',
-            icon: const Icon(Icons.delete_outline_rounded),
-            onPressed: () async {
-              await context.read<AppState>().deletePredictionRecord(item.id);
-              if (!context.mounted) return;
-              Navigator.pop(context);
-            },
-          ),
-        ],
-      ),
+    return EmeraldHeaderScaffold(
+      title: 'Assessment ${item.id}',
+      subtitle: 'Detailed AI prediction breakdown',
+      actions: [
+        IconButton(
+          tooltip: 'Delete Record',
+          icon: const Icon(Icons.delete_outline_rounded, color: Colors.white),
+          onPressed: () async {
+            await context.read<AppState>().deletePredictionRecord(item.id);
+            if (!context.mounted) return;
+            Navigator.pop(context);
+          },
+        ),
+      ],
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

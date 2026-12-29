@@ -69,8 +69,9 @@ class _MonthlyIncomeDetailsScreenState
     final salary = double.tryParse(_salaryController.text.trim()) ?? 0;
     final other = double.tryParse(_otherIncomeController.text.trim()) ?? 0;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Monthly Income')),
+    return EmeraldHeaderScaffold(
+      title: 'Monthly Income',
+      subtitle: 'Financial Information • Step 3 of 6',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(

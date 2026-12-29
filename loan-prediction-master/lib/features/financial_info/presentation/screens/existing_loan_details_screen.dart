@@ -61,8 +61,9 @@ class _ExistingLoanDetailsScreenState extends State<ExistingLoanDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Existing Loans')),
+    return EmeraldHeaderScaffold(
+      title: 'Existing Loans',
+      subtitle: 'Financial Information • Step 4 of 6',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

@@ -1,6 +1,8 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../../../../core/constants/app_routes.dart';
+import '../../../../core/state/app_state.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -11,30 +13,45 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  Timer? _timer;
+  bool _navigated = false;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(seconds: 2), () {
-      if (mounted) {
-        Navigator.pushReplacementNamed(context, AppRoutes.onboarding);
-      }
-    });
+    _bootstrap();
   }
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
+  Future<void> _bootstrap() async {
+    final appState = context.read<AppState>();
+    await Future.wait([
+      appState.restoreSession(),
+      Future<void>.delayed(const Duration(milliseconds: 1200)),
+    ]);
+    _navigateNext();
+  }
+
+  void _navigateNext() {
+    if (_navigated || !mounted) return;
+    _navigated = true;
+    final appState = context.read<AppState>();
+    final String targetRoute;
+    if (appState.isAuthenticated) {
+      targetRoute = AppRoutes.homeDashboard;
+    } else if (appState.hasSeenOnboarding) {
+      targetRoute = AppRoutes.login;
+    } else {
+      targetRoute = AppRoutes.onboarding;
+    }
+    Navigator.pushReplacementNamed(context, targetRoute);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,
-      body: SafeArea(
-        child: Center(
+      body: Container(
+        decoration: const BoxDecoration(gradient: AppColors.verticalGradient),
+        child: SafeArea(
+          child: Center(
           child: Padding(
             padding: const EdgeInsets.all(28),
             child: Column(
@@ -68,7 +85,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   'AI-Based Personal Loan Eligibility Predictor',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     color: AppColors.secondary,
                   ),
                 ),
@@ -83,13 +100,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
                 const SizedBox(height: 24),
                 TextButton(
-                  onPressed: () {
-                    _timer?.cancel();
-                    Navigator.pushReplacementNamed(
-                      context,
-                      AppRoutes.onboarding,
-                    );
-                  },
+                  onPressed: _navigateNext,
                   child: const Text(
                     'Continue →',
                     style: TextStyle(color: AppColors.secondary),
@@ -98,6 +109,7 @@ class _SplashScreenState extends State<SplashScreen> {
               ],
             ),
           ),
+        ),
         ),
       ),
     );

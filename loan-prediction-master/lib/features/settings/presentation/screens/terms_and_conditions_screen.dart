@@ -12,8 +12,9 @@ class TermsAndConditionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sections = context.watch<AppState>().termsSections;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Terms and Conditions')),
+    return EmeraldHeaderScaffold(
+      title: 'Terms and Conditions',
+      subtitle: 'Usage terms & AI eligibility disclaimer',
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

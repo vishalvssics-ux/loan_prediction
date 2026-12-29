@@ -52,8 +52,9 @@ class _CreditScoreDetailsScreenState extends State<CreditScoreDetailsScreen> {
         ? 'Fair'
         : 'Needs Improvement';
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Credit Score Details')),
+    return EmeraldHeaderScaffold(
+      title: 'Credit Score Details',
+      subtitle: 'Financial Information • Step 5 of 6',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

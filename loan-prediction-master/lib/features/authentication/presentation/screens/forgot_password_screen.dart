@@ -41,8 +41,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     final isLoading = context.watch<AppState>().isLoading;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Forgot Password')),
+    return EmeraldHeaderScaffold(
+      title: 'Forgot Password',
+      subtitle: 'Recover access to your CrediLens AI account',
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Form(

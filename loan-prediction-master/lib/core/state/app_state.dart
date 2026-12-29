@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/authentication/domain/entities/auth_user.dart';
 import '../../features/dashboard/domain/entities/app_notification.dart';
@@ -26,6 +27,7 @@ class AppState extends ChangeNotifier {
     panNumber: '',
   );
   bool _isAuthenticated = false;
+  bool _hasSeenOnboarding = false;
   bool _isLoading = false;
   String? _lastError;
   String _recoveryEmail = '';
@@ -73,6 +75,7 @@ class AppState extends ChangeNotifier {
 
   AuthUser get user => _user;
   bool get isAuthenticated => _isAuthenticated;
+  bool get hasSeenOnboarding => _hasSeenOnboarding;
   bool get isLoading => _isLoading;
   bool get isTabLoading => _isTabLoading;
   String? get lastError => _lastError;
@@ -108,6 +111,46 @@ class AppState extends ChangeNotifier {
     return 'Unable to connect to server. Please check that the backend is running.';
   }
 
+  static const String _tokenKey = 'credilens_auth_token';
+  static const String _onboardingKey = 'credilens_seen_onboarding';
+
+  Future<void> restoreSession() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _hasSeenOnboarding = prefs.getBool(_onboardingKey) ?? false;
+      final savedToken = prefs.getString(_tokenKey);
+      if (savedToken != null && savedToken.isNotEmpty) {
+        _api.setAuthToken(savedToken);
+        _isAuthenticated = true;
+        notifyListeners();
+        await fetchDashboard();
+      }
+    } catch (_) {
+      // Ignore storage read errors (e.g. in unit tests without plugin setup)
+    }
+  }
+
+  Future<void> completeOnboarding() async {
+    _hasSeenOnboarding = true;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_onboardingKey, true);
+    } catch (_) {}
+  }
+
+  Future<void> _saveSessionToken(String? token) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_onboardingKey, true);
+      if (token != null && token.isNotEmpty) {
+        await prefs.setString(_tokenKey, token);
+      } else {
+        await prefs.remove(_tokenKey);
+      }
+    } catch (_) {}
+  }
+
   // -------------------- 1. AUTHENTICATION --------------------
 
   Future<bool> login(String email, String password) async {
@@ -119,9 +162,12 @@ class AppState extends ChangeNotifier {
         body: {'email': email.trim(), 'password': password},
       );
       final data = res['data'] as Map<String, dynamic>;
-      _api.setAuthToken(data['token'] as String?);
+      final token = data['token'] as String?;
+      _api.setAuthToken(token);
       _user = _parseUser(data['user'] as Map<String, dynamic>);
       _isAuthenticated = true;
+      _hasSeenOnboarding = true;
+      await _saveSessionToken(token);
       await syncAllFromBackend();
       return true;
     } catch (e) {
@@ -151,9 +197,12 @@ class AppState extends ChangeNotifier {
         },
       );
       final data = res['data'] as Map<String, dynamic>;
-      _api.setAuthToken(data['token'] as String?);
+      final token = data['token'] as String?;
+      _api.setAuthToken(token);
       _user = _parseUser(data['user'] as Map<String, dynamic>);
       _isAuthenticated = true;
+      _hasSeenOnboarding = true;
+      await _saveSessionToken(token);
       await syncAllFromBackend();
       return true;
     } catch (e) {
@@ -225,6 +274,7 @@ class AppState extends ChangeNotifier {
       }
     } catch (_) {}
     _api.setAuthToken(null);
+    await _saveSessionToken(null);
     _isAuthenticated = false;
     _user = const AuthUser(
       id: '',

@@ -60,71 +60,64 @@ class _EmiCalculatorScreenState extends State<EmiCalculatorScreen> {
     final state = context.watch<AppState>();
     final recentEmis = state.emiHistory;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('EMI Calculator')),
+    return EmeraldHeaderScaffold(
+      title: 'EMI Calculator',
+      subtitle: 'Estimate monthly repayment & loan affordability',
+      showBackButton: false,
       body: RefreshIndicator(
         onRefresh: () => context.read<AppState>().fetchEmiHistory(),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 108),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Calculate Your Monthly EMI',
-                style: TextStyle(
-                  fontSize: 23,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primary,
+              SectionCard(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    LabeledField(
+                      label: 'Loan Amount (₹)',
+                      controller: _amountController,
+                      hint: 'Enter loan principal',
+                      icon: Icons.currency_rupee_rounded,
+                      keyboardType: TextInputType.number,
+                    ),
+                    const SizedBox(height: 16),
+                    LabeledField(
+                      label: 'Annual Interest Rate (%)',
+                      controller: _rateController,
+                      hint: 'Enter annual interest rate',
+                      icon: Icons.percent_rounded,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    LabeledField(
+                      label: 'Loan Tenure (Years)',
+                      controller: _tenureController,
+                      hint: 'Enter tenure in years',
+                      icon: Icons.calendar_month_outlined,
+                      keyboardType: TextInputType.number,
+                    ),
+                    const SizedBox(height: 22),
+                    ElevatedButton(
+                      onPressed: _calculate,
+                      child: const Text('Calculate EMI'),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                'Estimate monthly repayment and check loan affordability.',
-                style: TextStyle(
-                  fontSize: 15,
-                  color: AppColors.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 22),
-              LabeledField(
-                label: 'Loan Amount (₹)',
-                controller: _amountController,
-                hint: 'Enter loan principal',
-                icon: Icons.currency_rupee_rounded,
-                keyboardType: TextInputType.number,
-              ),
-              const SizedBox(height: 16),
-              LabeledField(
-                label: 'Annual Interest Rate (%)',
-                controller: _rateController,
-                hint: 'Enter annual interest rate',
-                icon: Icons.percent_rounded,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-              ),
-              const SizedBox(height: 16),
-              LabeledField(
-                label: 'Loan Tenure (Years)',
-                controller: _tenureController,
-                hint: 'Enter tenure in years',
-                icon: Icons.calendar_month_outlined,
-                keyboardType: TextInputType.number,
-              ),
-              const SizedBox(height: 26),
-              ElevatedButton(
-                onPressed: _calculate,
-                child: const Text('Calculate EMI'),
               ),
               if (recentEmis.isNotEmpty) ...[
-                const SizedBox(height: 28),
+                const SizedBox(height: 24),
                 const Text(
                   'Recent EMI Calculations',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primary,
+                    color: AppColors.onSurface,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -133,35 +126,60 @@ class _EmiCalculatorScreenState extends State<EmiCalculatorScreen> {
                     padding: const EdgeInsets.only(bottom: 10),
                     child: SectionCard(
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${AppFormatters.currency(item.principal)} • ${item.tenureYears} yrs',
-                                style: const TextStyle(
-                                  fontSize: 15.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '${item.annualInterestRate.toStringAsFixed(1)}% p.a.',
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  color: AppColors.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: AppColors.secondary,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: const Icon(
+                              Icons.calculate_outlined,
+                              color: AppColors.onSecondary,
+                              size: 21,
+                            ),
                           ),
-                          Text(
-                            '${AppFormatters.currency(item.monthlyEmi)}/mo',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primary,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${AppFormatters.currency(item.principal)} • ${item.tenureYears} yrs',
+                                  style: const TextStyle(
+                                    fontSize: 15.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.onSurface,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${item.annualInterestRate.toStringAsFixed(1)}% p.a.',
+                                  style: const TextStyle(
+                                    fontSize: 13.5,
+                                    color: AppColors.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 11,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.secondary,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Text(
+                              '${AppFormatters.currency(item.monthlyEmi)}/mo',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.primary,
+                              ),
                             ),
                           ),
                         ],

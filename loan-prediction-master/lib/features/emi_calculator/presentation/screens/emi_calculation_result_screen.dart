@@ -28,8 +28,9 @@ class EmiCalculationResultScreen extends StatelessWidget {
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('EMI Calculation Result')),
+    return EmeraldHeaderScaffold(
+      title: 'EMI Calculation Result',
+      subtitle: 'Monthly EMI, total interest & repayment breakdown',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -38,7 +39,7 @@ class EmiCalculationResultScreen extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
-                color: AppColors.secondary,
+                gradient: AppColors.primaryGradient,
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Column(
@@ -47,7 +48,7 @@ class EmiCalculationResultScreen extends StatelessWidget {
                     'Estimated Monthly EMI',
                     style: TextStyle(
                       fontSize: 15.5,
-                      color: AppColors.primary,
+                      color: AppColors.secondary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -57,7 +58,7 @@ class EmiCalculationResultScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                      color: Colors.white,
                     ),
                   ),
                 ],

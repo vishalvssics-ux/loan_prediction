@@ -48,8 +48,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Widget build(BuildContext context) {
     final isLoading = context.watch<AppState>().isLoading;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Reset Password')),
+    return EmeraldHeaderScaffold(
+      title: 'Reset Password',
+      subtitle: 'Set a strong new password for your account',
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Form(

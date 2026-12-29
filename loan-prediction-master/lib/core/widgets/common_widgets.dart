@@ -29,30 +29,37 @@ class StepProgressHeader extends StatelessWidget {
             Text(
               moduleLabel.toUpperCase(),
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 12.5,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 0.8,
+                letterSpacing: 0.9,
                 color: AppColors.primaryContainer,
               ),
             ),
-            Text(
-              'Step $currentStep of $totalSteps',
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: AppColors.onSurfaceVariant,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.secondary,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Text(
+                'Step $currentStep of $totalSteps',
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: LinearProgressIndicator(
             value: progress,
-            minHeight: 7,
+            minHeight: 8,
             backgroundColor: AppColors.secondary,
-            color: AppColors.primary,
+            color: AppColors.primaryContainer,
           ),
         ),
         const SizedBox(height: 16),
@@ -79,13 +86,109 @@ class StepProgressHeader extends StatelessWidget {
   }
 }
 
+class EmeraldHeaderScaffold extends StatelessWidget {
+  const EmeraldHeaderScaffold({
+    super.key,
+    required this.title,
+    required this.body,
+    this.subtitle,
+    this.actions,
+    this.floatingActionButton,
+    this.showBackButton,
+  });
+
+  final String title;
+  final String? subtitle;
+  final Widget body;
+  final List<Widget>? actions;
+  final Widget? floatingActionButton;
+  final bool? showBackButton;
+
+  @override
+  Widget build(BuildContext context) {
+    final canPop = showBackButton ?? Navigator.canPop(context);
+    return Scaffold(
+      backgroundColor: AppColors.surface,
+      floatingActionButton: floatingActionButton,
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+            decoration: const BoxDecoration(
+              gradient: AppColors.primaryGradient,
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(28),
+              ),
+            ),
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      if (canPop) ...[
+                        InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () => Navigator.maybePop(context),
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(
+                              Icons.arrow_back_ios_new_rounded,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      if (actions != null) ...actions!,
+                    ],
+                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      subtitle!,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        color: Colors.white.withValues(alpha: 0.78),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          Expanded(child: body),
+        ],
+      ),
+    );
+  }
+}
+
 class SectionCard extends StatelessWidget {
   const SectionCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.backgroundColor = AppColors.surfaceLowest,
-    this.borderColor = AppColors.secondary,
+    this.borderColor = AppColors.outlineVariant,
   });
 
   final Widget child;
@@ -100,8 +203,15 @@ class SectionCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: borderColor),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: borderColor.withValues(alpha: 0.7)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: child,
     );
@@ -298,13 +408,22 @@ class ModuleNavTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
           color: AppColors.surfaceLowest,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.secondary),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: AppColors.outlineVariant.withValues(alpha: 0.65),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Row(
           children: [

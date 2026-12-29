@@ -25,8 +25,9 @@ class FinancialImprovementSuggestionsScreen extends StatelessWidget {
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Improvement Suggestions')),
+    return EmeraldHeaderScaffold(
+      title: 'Improvement Suggestions',
+      subtitle: 'Personalized actions to boost approval odds',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

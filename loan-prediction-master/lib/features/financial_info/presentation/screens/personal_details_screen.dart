@@ -57,8 +57,9 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Personal Details')),
+    return EmeraldHeaderScaffold(
+      title: 'Personal Details',
+      subtitle: 'Financial Information • Step 1 of 6',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(
@@ -73,60 +74,68 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                 title: 'Personal Details',
                 subtitle: 'Enter your demographic details manually.',
               ),
+              const SizedBox(height: 20),
+              SectionCard(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    LabeledField(
+                      label: 'Age (Years)',
+                      controller: _ageController,
+                      hint: 'Enter your age',
+                      icon: Icons.cake_outlined,
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        final age = int.tryParse(v?.trim() ?? '');
+                        if (age == null || age < 18 || age > 100) {
+                          return 'Enter a valid age (18–100)';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    DropdownButtonFormField<String>(
+                      initialValue: _maritalStatus,
+                      decoration: const InputDecoration(
+                        labelText: 'Marital Status',
+                        prefixIcon: Icon(Icons.family_restroom_outlined),
+                      ),
+                      items: const ['Single', 'Married', 'Divorced']
+                          .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                          .toList(),
+                      onChanged: (v) =>
+                          setState(() => _maritalStatus = v ?? 'Single'),
+                    ),
+                    const SizedBox(height: 16),
+                    LabeledField(
+                      label: 'Number of Dependents',
+                      controller: _dependentsController,
+                      hint: 'Enter number of dependents (e.g., 0, 1, 2)',
+                      icon: Icons.groups_outlined,
+                      keyboardType: TextInputType.number,
+                    ),
+                    const SizedBox(height: 16),
+                    DropdownButtonFormField<String>(
+                      initialValue: _education,
+                      decoration: const InputDecoration(
+                        labelText: 'Highest Education',
+                        prefixIcon: Icon(Icons.school_outlined),
+                      ),
+                      items: const [
+                        'Undergraduate',
+                        'Graduate',
+                        'Postgraduate',
+                        'Other',
+                      ]
+                          .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                          .toList(),
+                      onChanged: (v) =>
+                          setState(() => _education = v ?? 'Graduate'),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 22),
-              LabeledField(
-                label: 'Age (Years)',
-                controller: _ageController,
-                hint: 'Enter your age',
-                icon: Icons.cake_outlined,
-                keyboardType: TextInputType.number,
-                validator: (v) {
-                  final age = int.tryParse(v?.trim() ?? '');
-                  if (age == null || age < 18 || age > 100) {
-                    return 'Enter a valid age (18–100)';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<String>(
-                initialValue: _maritalStatus,
-                decoration: const InputDecoration(
-                  labelText: 'Marital Status',
-                  prefixIcon: Icon(Icons.family_restroom_outlined),
-                ),
-                items: const ['Single', 'Married', 'Divorced']
-                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                    .toList(),
-                onChanged: (v) =>
-                    setState(() => _maritalStatus = v ?? 'Single'),
-              ),
-              const SizedBox(height: 16),
-              LabeledField(
-                label: 'Number of Dependents',
-                controller: _dependentsController,
-                hint: 'Enter number of dependents (e.g., 0, 1, 2)',
-                icon: Icons.groups_outlined,
-                keyboardType: TextInputType.number,
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<String>(
-                initialValue: _education,
-                decoration: const InputDecoration(
-                  labelText: 'Highest Education',
-                  prefixIcon: Icon(Icons.school_outlined),
-                ),
-                items: const [
-                  'Undergraduate',
-                  'Graduate',
-                  'Postgraduate',
-                  'Other',
-                ]
-                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                    .toList(),
-                onChanged: (v) => setState(() => _education = v ?? 'Graduate'),
-              ),
-              const SizedBox(height: 28),
               ElevatedButton(
                 onPressed: _next,
                 child: const Text('Continue to Employment Details'),

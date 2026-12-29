@@ -51,8 +51,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   Widget build(BuildContext context) {
     final isLoading = context.watch<AppState>().isLoading;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Change Password')),
+    return EmeraldHeaderScaffold(
+      title: 'Change Password',
+      subtitle: 'Update your account login password',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(

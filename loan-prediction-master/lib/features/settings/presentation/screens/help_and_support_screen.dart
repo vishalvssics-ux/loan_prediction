@@ -10,8 +10,9 @@ class HelpAndSupportScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Help and Support')),
+    return EmeraldHeaderScaffold(
+      title: 'Help and Support',
+      subtitle: 'FAQs, helpline & support requests',
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

@@ -52,8 +52,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
-    return Scaffold(
-      appBar: AppBar(title: const Text('OTP Verification')),
+    return EmeraldHeaderScaffold(
+      title: 'OTP Verification',
+      subtitle: 'Confirm the one-time verification code',
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(

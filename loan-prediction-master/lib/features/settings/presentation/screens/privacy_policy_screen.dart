@@ -12,8 +12,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sections = context.watch<AppState>().privacyPolicySections;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Privacy Policy')),
+    return EmeraldHeaderScaffold(
+      title: 'Privacy Policy',
+      subtitle: 'How CrediLens AI protects your data',
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

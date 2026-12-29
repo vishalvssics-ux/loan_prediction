@@ -48,8 +48,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Document Upload')),
+    return EmeraldHeaderScaffold(
+      title: 'Document Upload',
+      subtitle: 'Attach KYC or income proof document',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

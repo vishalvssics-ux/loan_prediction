@@ -13,8 +13,9 @@ class FinancialTipsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final tips = context.watch<AppState>().financialTips;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Financial Tips')),
+    return EmeraldHeaderScaffold(
+      title: 'Financial Tips',
+      subtitle: 'Smart habits to strengthen loan eligibility',
       body: tips.isEmpty
           ? EmptyStateCard(
               icon: Icons.lightbulb_outline_rounded,
@@ -37,8 +38,26 @@ class FinancialTipsScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          StatusBadge.success(tip.category),
-                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              Container(
+                                width: 38,
+                                height: 38,
+                                decoration: BoxDecoration(
+                                  color: AppColors.secondary,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(
+                                  Icons.lightbulb_outline_rounded,
+                                  color: AppColors.onSecondary,
+                                  size: 20,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              StatusBadge.success(tip.category),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
                           Text(
                             tip.title,
                             style: const TextStyle(
@@ -51,18 +70,26 @@ class FinancialTipsScreen extends StatelessWidget {
                           Text(
                             tip.summary,
                             style: const TextStyle(
-                              fontSize: 15,
+                              fontSize: 14.5,
                               color: AppColors.onSurfaceVariant,
                               height: 1.45,
                             ),
                           ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'Action: ${tip.actionPoint}',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primaryContainer,
-                              fontSize: 14.5,
+                          const SizedBox(height: 12),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: AppColors.secondary,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Text(
+                              'Action: ${tip.actionPoint}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                                fontSize: 13.5,
+                              ),
                             ),
                           ),
                         ],

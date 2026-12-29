@@ -14,8 +14,9 @@ class PredictionConfirmationScreen extends StatelessWidget {
     final fin = state.financialProfile;
     final req = state.loanRequirement;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Prediction Confirmation')),
+    return EmeraldHeaderScaffold(
+      title: 'Prediction Confirmation',
+      subtitle: 'Review your inputs before running AI analysis',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

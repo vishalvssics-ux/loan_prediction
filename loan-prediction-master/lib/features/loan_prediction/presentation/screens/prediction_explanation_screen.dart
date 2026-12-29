@@ -24,8 +24,9 @@ class PredictionExplanationScreen extends StatelessWidget {
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Prediction Explanation')),
+    return EmeraldHeaderScaffold(
+      title: 'Prediction Explanation',
+      subtitle: 'Explainable AI factor weights & insights',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

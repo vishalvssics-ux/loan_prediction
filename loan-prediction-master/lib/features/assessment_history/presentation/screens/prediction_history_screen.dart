@@ -15,8 +15,10 @@ class PredictionHistoryScreen extends StatelessWidget {
     final state = context.watch<AppState>();
     final history = state.assessmentHistory;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Prediction History')),
+    return EmeraldHeaderScaffold(
+      title: 'Prediction History',
+      subtitle: 'Track all your past AI loan eligibility checks',
+      showBackButton: false,
       body: RefreshIndicator(
         onRefresh: () => context.read<AppState>().fetchPredictionHistory(),
         child: history.isEmpty
@@ -37,7 +39,7 @@ class PredictionHistoryScreen extends StatelessWidget {
               )
             : ListView.separated(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 108),
                 itemCount: history.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (_, index) {
@@ -50,56 +52,92 @@ class PredictionHistoryScreen extends StatelessWidget {
                       arguments: item,
                     ),
                     child: SectionCard(
-                      child: Column(
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                item.id,
-                                style: const TextStyle(
-                                  fontSize: 15.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.primary,
-                                ),
-                              ),
-                              item.isEligible
-                                  ? StatusBadge.success(
-                                      '${item.approvalProbability.toStringAsFixed(0)}% Eligible',
-                                    )
-                                  : StatusBadge.error(
-                                      '${item.approvalProbability.toStringAsFixed(0)}% Low Odds',
-                                    ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            '${AppFormatters.currency(item.loanAmount)} • ${item.tenureYears} yrs @ ${item.interestRate.toStringAsFixed(1)}%',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
+                          Container(
+                            width: 48,
+                            height: 48,
+                            decoration: const BoxDecoration(
+                              color: AppColors.secondary,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.analytics_rounded,
+                              color: AppColors.primary,
+                              size: 24,
                             ),
                           ),
-                          const SizedBox(height: 4),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Est. EMI: ${AppFormatters.currency(item.estimatedEmi)}/mo',
-                                style: const TextStyle(
-                                  color: AppColors.onSurfaceVariant,
-                                  fontSize: 14.5,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      item.id,
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800,
+                                        color: AppColors.primary,
+                                      ),
+                                    ),
+                                    item.isEligible
+                                        ? StatusBadge.success(
+                                            '${item.approvalProbability.toStringAsFixed(0)}% Eligible',
+                                          )
+                                        : StatusBadge.error(
+                                            '${item.approvalProbability.toStringAsFixed(0)}% Low Odds',
+                                          ),
+                                  ],
                                 ),
-                              ),
-                              Text(
-                                AppFormatters.shortDate(item.createdAt),
-                                style: const TextStyle(
-                                  color: AppColors.onSurfaceVariant,
-                                  fontSize: 13.5,
+                                const SizedBox(height: 8),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: LinearProgressIndicator(
+                                    value: (item.approvalProbability / 100)
+                                        .clamp(0.0, 1.0),
+                                    minHeight: 6,
+                                    backgroundColor: AppColors.secondary,
+                                    color: item.isEligible
+                                        ? AppColors.primaryContainer
+                                        : AppColors.error,
+                                  ),
                                 ),
-                              ),
-                            ],
+                                const SizedBox(height: 10),
+                                Text(
+                                  '${AppFormatters.currency(item.loanAmount)} • ${item.tenureYears} yrs @ ${item.interestRate.toStringAsFixed(1)}%',
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'EMI: ${AppFormatters.currency(item.estimatedEmi)}/mo',
+                                      style: const TextStyle(
+                                        color: AppColors.onSurfaceVariant,
+                                        fontSize: 13.5,
+                                      ),
+                                    ),
+                                    Text(
+                                      AppFormatters.shortDate(item.createdAt),
+                                      style: const TextStyle(
+                                        color: AppColors.onSurfaceVariant,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),

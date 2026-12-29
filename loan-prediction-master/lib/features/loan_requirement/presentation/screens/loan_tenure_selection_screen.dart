@@ -35,8 +35,9 @@ class _LoanTenureSelectionScreenState extends State<LoanTenureSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Loan Tenure Selection')),
+    return EmeraldHeaderScaffold(
+      title: 'Loan Tenure Selection',
+      subtitle: 'Loan Requirement • Step 2 of 4',
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

@@ -15,8 +15,9 @@ class LoanRequirementSummaryScreen extends StatelessWidget {
     final req = state.loanRequirement;
     final emi = state.latestEmi;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Loan Requirement Summary')),
+    return EmeraldHeaderScaffold(
+      title: 'Loan Requirement Summary',
+      subtitle: 'Loan Requirement • Step 4 of 4',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

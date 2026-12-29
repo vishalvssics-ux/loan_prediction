@@ -14,14 +14,18 @@ class UploadedDocumentsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final docs = context.watch<AppState>().documents;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Uploaded Documents')),
+    return EmeraldHeaderScaffold(
+      title: 'Uploaded Documents',
+      subtitle: 'KYC, income & financial verification files',
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.limeAccent,
+        foregroundColor: AppColors.onLimeAccent,
         onPressed: () => Navigator.pushNamed(context, AppRoutes.documentUpload),
         icon: const Icon(Icons.upload_file_rounded),
-        label: const Text('Upload'),
+        label: const Text(
+          'Upload',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
       ),
       body: docs.isEmpty
           ? EmptyStateCard(

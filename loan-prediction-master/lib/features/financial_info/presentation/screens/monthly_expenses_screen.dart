@@ -73,8 +73,9 @@ class _MonthlyExpensesScreenState extends State<MonthlyExpensesScreen> {
         (double.tryParse(_livingController.text.trim()) ?? 0) +
         (double.tryParse(_otherController.text.trim()) ?? 0);
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Monthly Expenses')),
+    return EmeraldHeaderScaffold(
+      title: 'Monthly Expenses',
+      subtitle: 'Financial Information • Step 6 of 6',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

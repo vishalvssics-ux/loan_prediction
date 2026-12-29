@@ -11,8 +11,9 @@ class AccountSettingsScreen extends StatelessWidget {
     final state = AppStateScope.of(context);
     final settings = state.settings;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Account Settings')),
+    return EmeraldHeaderScaffold(
+      title: 'Account Settings',
+      subtitle: 'Preferences, security, policies & support',
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

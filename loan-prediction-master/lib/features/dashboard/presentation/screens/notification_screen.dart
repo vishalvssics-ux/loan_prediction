@@ -14,21 +14,20 @@ class NotificationScreen extends StatelessWidget {
     final state = context.watch<AppState>();
     final items = state.notifications;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Notifications'),
-        actions: [
-          if (items.isNotEmpty)
-            TextButton(
-              onPressed: () =>
-                  context.read<AppState>().markAllNotificationsRead(),
-              child: const Text(
-                'Mark all read',
-                style: TextStyle(color: AppColors.secondary),
-              ),
+    return EmeraldHeaderScaffold(
+      title: 'Notifications',
+      subtitle: 'AI eligibility alerts & account updates',
+      actions: [
+        if (items.isNotEmpty)
+          TextButton(
+            onPressed: () =>
+                context.read<AppState>().markAllNotificationsRead(),
+            child: const Text(
+              'Mark all read',
+              style: TextStyle(color: AppColors.limeAccent),
             ),
-        ],
-      ),
+          ),
+      ],
       body: items.isEmpty
           ? const EmptyStateCard(
               icon: Icons.notifications_none_rounded,

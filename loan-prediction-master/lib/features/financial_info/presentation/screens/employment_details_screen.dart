@@ -60,8 +60,9 @@ class _EmploymentDetailsScreenState extends State<EmploymentDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Employment Details')),
+    return EmeraldHeaderScaffold(
+      title: 'Employment Details',
+      subtitle: 'Financial Information • Step 2 of 6',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(

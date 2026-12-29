@@ -69,9 +69,10 @@ class _AiPredictionProcessingScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,
-      body: SafeArea(
-        child: Center(
+      body: Container(
+        decoration: const BoxDecoration(gradient: AppColors.verticalGradient),
+        child: SafeArea(
+          child: Center(
           child: Padding(
             padding: const EdgeInsets.all(28),
             child: Column(
@@ -106,6 +107,7 @@ class _AiPredictionProcessingScreenState
               ],
             ),
           ),
+        ),
         ),
       ),
     );

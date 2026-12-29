@@ -29,8 +29,9 @@ class DocumentPreviewScreen extends StatelessWidget {
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Document Preview')),
+    return EmeraldHeaderScaffold(
+      title: 'Document Preview',
+      subtitle: 'Review uploaded document details',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

@@ -11,8 +11,9 @@ class LogoutConfirmationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Logout Confirmation')),
+    return EmeraldHeaderScaffold(
+      title: 'Logout Confirmation',
+      subtitle: 'End your current session safely',
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Center(

@@ -39,8 +39,9 @@ class _LoanAmountSelectionScreenState extends State<LoanAmountSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Loan Amount Selection')),
+    return EmeraldHeaderScaffold(
+      title: 'Loan Amount Selection',
+      subtitle: 'Loan Requirement • Step 1 of 4',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -54,49 +55,89 @@ class _LoanAmountSelectionScreenState extends State<LoanAmountSelectionScreen> {
               subtitle: 'Choose your desired personal loan principal amount.',
             ),
             const SizedBox(height: 22),
-            SectionCard(
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                gradient: AppColors.primaryGradient,
+                borderRadius: BorderRadius.circular(24),
+              ),
               child: Column(
                 children: [
+                  Text(
+                    'Selected Principal',
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      color: Colors.white.withValues(alpha: 0.78),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
                   Text(
                     AppFormatters.currency(_amount),
                     style: const TextStyle(
                       fontSize: 34,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                      color: Colors.white,
                     ),
                   ),
-                  Slider(
-                    value: _amount,
-                    min: 50000,
-                    max: 2500000,
-                    divisions: 49,
-                    onChanged: (v) => setState(() => _amount = v),
+                  const SizedBox(height: 10),
+                  SliderTheme(
+                    data: SliderTheme.of(context).copyWith(
+                      activeTrackColor: AppColors.limeAccent,
+                      inactiveTrackColor: Colors.white.withValues(alpha: 0.22),
+                      thumbColor: AppColors.limeAccent,
+                    ),
+                    child: Slider(
+                      value: _amount.clamp(50000, 2500000),
+                      min: 50000,
+                      max: 2500000,
+                      divisions: 49,
+                      onChanged: (v) => setState(() => _amount = v),
+                    ),
                   ),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [Text('₹50,000'), Text('₹25,00,000')],
+                    children: [
+                      Text(
+                        '₹50,000',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.78),
+                          fontSize: 13,
+                        ),
+                      ),
+                      Text(
+                        '₹25,00,000',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.78),
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 18),
-            DropdownButtonFormField<String>(
-              initialValue: _purpose,
-              decoration: const InputDecoration(
-                labelText: 'Loan Purpose',
-                prefixIcon: Icon(Icons.category_outlined),
+            SectionCard(
+              padding: const EdgeInsets.all(16),
+              child: DropdownButtonFormField<String>(
+                initialValue: _purpose,
+                decoration: const InputDecoration(
+                  labelText: 'Loan Purpose',
+                  prefixIcon: Icon(Icons.category_outlined),
+                ),
+                items: const [
+                  'Debt Consolidation',
+                  'Home Renovation',
+                  'Medical Emergency',
+                  'Education',
+                  'Wedding / Travel',
+                ]
+                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                    .toList(),
+                onChanged: (v) =>
+                    setState(() => _purpose = v ?? 'Debt Consolidation'),
               ),
-              items: const [
-                'Debt Consolidation',
-                'Home Renovation',
-                'Medical Emergency',
-                'Education',
-                'Wedding / Travel',
-              ]
-                  .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                  .toList(),
-              onChanged: (v) =>
-                  setState(() => _purpose = v ?? 'Debt Consolidation'),
             ),
             const SizedBox(height: 28),
             ElevatedButton(

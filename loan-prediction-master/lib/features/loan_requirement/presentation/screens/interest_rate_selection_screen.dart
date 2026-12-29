@@ -36,8 +36,9 @@ class _InterestRateSelectionScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Interest Rate Selection')),
+    return EmeraldHeaderScaffold(
+      title: 'Interest Rate Selection',
+      subtitle: 'Loan Requirement • Step 3 of 4',
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
