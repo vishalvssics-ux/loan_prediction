@@ -38,7 +38,7 @@ const financialProfileSchema = new mongoose.Schema(
     existingLoanCount: { type: Number, default: 0, min: 0 },
     existingMonthlyEmi: { type: Number, default: 0, min: 0 },
     // Credit Score Details
-    creditScore: { type: Number, default: 0, min: 0, max: 900 },
+    creditScore: { type: Number, default: 650, min: 300, max: 900 },
     creditUtilizationPercent: { type: Number, default: 0, min: 0, max: 100 },
     missedPaymentsLastYear: { type: Number, default: 0, min: 0 },
     // Monthly Expenses

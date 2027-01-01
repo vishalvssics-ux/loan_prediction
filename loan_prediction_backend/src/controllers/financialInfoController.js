@@ -14,6 +14,9 @@ const getFinancialProfile = async (req, res, next) => {
     let profile = await FinancialProfile.findOne({ user: req.user._id });
     if (!profile) {
       profile = await FinancialProfile.create({ user: req.user._id });
+    } else if (!profile.creditScore || profile.creditScore < 300) {
+      profile.creditScore = 650;
+      await profile.save();
     }
     res.json({ success: true, data: profile });
   } catch (error) {

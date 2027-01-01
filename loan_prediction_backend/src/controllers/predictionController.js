@@ -3,7 +3,7 @@ const FinancialProfile = require('../models/FinancialProfile');
 const LoanRequirement = require('../models/LoanRequirement');
 const LoanPrediction = require('../models/LoanPrediction');
 const Notification = require('../models/Notification');
-const { evaluateLoanEligibility } = require('../utils/predictionEngine');
+const { evaluateLoanEligibilityWithML } = require('../utils/predictionEngine');
 
 const buildPredictionQuery = (id, userId) => {
   if (id === 'latest') return { user: userId };
@@ -53,7 +53,7 @@ const runPrediction = async (req, res, next) => {
       loanRequirement = await LoanRequirement.create({ user: req.user._id });
     }
 
-    const evaluation = evaluateLoanEligibility({
+    const evaluation = await evaluateLoanEligibilityWithML({
       financialProfile: req.body.financialProfile || financialProfile,
       loanRequirement: req.body.loanRequirement || loanRequirement,
     });

@@ -1,0 +1,12 @@
+CrediLens AI - Best Loan Eligibility ML Model
+Trained At: 2027-01-01T07:33:16.678580+00:00
+Dataset Rows: 10000 (Eligible: 27.75%)
+Best Model: XGBoost
+Test Accuracy: 97.45%
+5-Fold CV Accuracy: 97.44% (+/- 0.31%)
+Precision: 94.68%
+Recall: 96.22%
+F1 Score: 95.44%
+ROC-AUC: 0.9966
+
+Saved Artifact: ml_model/best_loan_model.joblib
